@@ -8,14 +8,23 @@ import { Video } from "./video";
 import { Callout } from "./callout";
 import { Stats } from "./stats";
 import { CallToAction } from "./call-to-action";
+import { SwiperBlock } from "./swiper";
+import { Header } from "./header";
+import { Footer } from "./footer";
 
 export const Blocks = (props: Omit<Page, "id" | "_sys" | "_values">) => {
   if (!props.blocks) return null;
   return (
     <>
       {props.blocks.map(function (block, i) {
+        if (!block) return null;
+        const isHeaderSticky = block.__typename === "PageBlocksHeader" && (block as any).isSticky;
         return (
-          <div key={i} data-tina-field={tinaField(block)}>
+          <div 
+            key={i} 
+            data-tina-field={tinaField(block)}
+            className={isHeaderSticky ? "sticky top-0 z-50 w-full" : ""}
+          >
             <Block {...block} />
           </div>
         );
@@ -42,6 +51,12 @@ const Block = (block: PageBlocks) => {
       return <Testimonial data={block} />;
     case "PageBlocksCta":
       return <CallToAction data={block} />;
+    case "PageBlocksSwiper":
+      return <SwiperBlock data={block as any} />;
+    case "PageBlocksHeader":
+      return <Header data={block as any} />;
+    case "PageBlocksFooter":
+      return <Footer data={block as any} />;
     default:
       return null;
   }

@@ -5,20 +5,52 @@ import { Section } from "../layout/section";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Card, CardContent } from "../ui/card";
 import { tinaField } from "tinacms/dist/react";
-import { sectionBlockSchemaField } from '../layout/section';
+import { sectionBlockSchemaField, textColorBlockSchemaField } from '../layout/section';
 
-export const Testimonial = ({ data }: { data: PageBlocksTestimonial }) => {
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+
+export const Testimonial = ({ data }: { data: any }) => {
+  const isSwiper = data.isSwiper;
+
   return (
-    <Section background={data.background!}>
-      <div className="text-center">
+    <Section background={data.background!} textColor={data.textColor} className="mx-auto max-w-[1400px]">
+      <div className="text-center mb-8">
         <h2 className="text-title text-3xl font-semibold" data-tina-field={tinaField(data, 'title')}>{data.title}</h2>
         <p className="text-body mt-6" data-tina-field={tinaField(data, 'description')}>{data.description}</p>
       </div>
-      <div className="mt-8 [column-width:300px] [column-gap:1.5rem] md:mt-12">
-        {data.testimonials?.map((testimonial, index) => (
-          <TestimonialCard key={index} testimonial={testimonial!} />
-        ))}
-      </div>
+
+      {isSwiper ? (
+        <div className="mt-8 md:mt-12">
+          <Swiper
+            modules={[Navigation, Pagination, Autoplay]}
+            spaceBetween={30}
+            slidesPerView={data.slidesPerViewMobile || 1}
+            breakpoints={{
+              640: { slidesPerView: data.slidesPerViewTablet || 2 },
+              1024: { slidesPerView: data.slidesPerView || 3 },
+            }}
+            navigation
+            pagination={false}
+            className="pb-12"
+          >
+            {data.testimonials?.map((testimonial: any, index: number) => (
+              <SwiperSlide key={index} className="h-auto">
+                 <TestimonialCard testimonial={testimonial!} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      ) : (
+        <div className="mt-8 [column-width:300px] gap-x-6 md:mt-12">
+          {data.testimonials?.map((testimonial: any, index: number) => (
+            <TestimonialCard key={index} testimonial={testimonial!} />
+          ))}
+        </div>
+      )}
     </Section>
   );
 };
@@ -65,6 +97,7 @@ export const testimonialBlockSchema: Template = {
   },
   fields: [
     sectionBlockSchemaField as any,
+    textColorBlockSchemaField as any,
     {
       type: "string",
       label: "Title",
@@ -77,6 +110,26 @@ export const testimonialBlockSchema: Template = {
       ui: {
         component: "textarea",
       },
+    },
+    {
+      type: "boolean",
+      label: "Use Swiper",
+      name: "isSwiper",
+    },
+    {
+      type: "number",
+      label: "Slides Per View (Desktop)",
+      name: "slidesPerView",
+    },
+    {
+      type: "number",
+      label: "Slides Per View (Tablet)",
+      name: "slidesPerViewTablet",
+    },
+    {
+      type: "number",
+      label: "Slides Per View (Mobile)",
+      name: "slidesPerViewMobile",
     },
     {
       type: "object",

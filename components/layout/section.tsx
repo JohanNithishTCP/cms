@@ -3,14 +3,30 @@ import { cn } from '../../lib/utils';
 
 interface SectionProps extends React.HTMLProps<HTMLElement> {
   background?: string;
+  textColor?: string;
   children: ReactNode;
 }
 
-export const Section: React.FC<SectionProps> = ({ className, children, background, ...props }) => {
+export const Section: React.FC<SectionProps> = ({ className, children, background, textColor, style, ...props }) => {
+  // Graceful fallback: If it looks like a hex/rgb color from the picker, use inline styles.
+  // Otherwise, if it's an old Tailwind class like 'bg-white', use class names.
+  const isBgColor = background?.startsWith('#') || background?.startsWith('rgb') || background?.startsWith('hsl');
+  const bgClass = isBgColor ? '' : (background || "bg-default");
+  
+  const isTextColor = textColor?.startsWith('#') || textColor?.startsWith('rgb') || textColor?.startsWith('hsl');
+  const textClass = isTextColor ? '' : (textColor || "");
+
   return (
-    <div className={background || "bg-default"}>
+    <div 
+      className={cn(bgClass, textClass)}
+      style={{
+        ...style,
+        ...(isBgColor && background ? { backgroundColor: background } : {}),
+        ...(isTextColor && textColor ? { color: textColor } : {})
+      }}
+    >
       <section
-        className={cn("py-12 mx-auto max-w-7xl px-6", className)}
+        className={cn("mx-auto", className)}
         {...props}
       >
         {children}
@@ -19,33 +35,22 @@ export const Section: React.FC<SectionProps> = ({ className, children, backgroun
   );
 };
 
-export const tailwindBackgroundOptions = [
-  { label: "Default", value: "bg-default" },
-  { label: "White", value: "bg-white/80" },
-  { label: "Gray", value: "bg-gray-50/80" },
-  { label: "Zinc", value: "bg-zinc-50" },
-  { label: "Black", value: "bg-black/80" },
-  { label: "Red", value: "bg-red-50/80" },
-  { label: "Orange", value: "bg-orange-50/80" },
-  { label: "Yellow", value: "bg-yellow-50/80" },
-  { label: "Green", value: "bg-green-50/80" },
-  { label: "Lime", value: "bg-lime-50/80" },
-  { label: "Emerald", value: "bg-emerald-50/80" },
-  { label: "Teal", value: "bg-teal-50/80" },
-  { label: "Cyan", value: "bg-cyan-50/80" },
-  { label: "Blue", value: "bg-blue-50/80" },
-  { label: "Sky", value: "bg-sky-50/80" },
-  { label: "Indigo", value: "bg-indigo-50/80" },
-  { label: "Violet", value: "bg-violet-50/80" },
-  { label: "Purple", value: "bg-purple-50/80" },
-  { label: "Fuchsia", value: "bg-fuchsia-50/80" },
-  { label: "Pink", value: "bg-pink-50/80" },
-  { label: "Rose", value: "bg-rose-50/80" },
-];
-
 export const sectionBlockSchemaField = {
   type: "string",
-  label: "Background",
+  label: "Background Color",
   name: "background",
-  options: tailwindBackgroundOptions,
+  ui: {
+    component: "color",
+    colorFormat: "hex",
+  },
+};
+
+export const textColorBlockSchemaField = {
+  type: "string",
+  label: "Text Color",
+  name: "textColor",
+  ui: {
+    component: "color",
+    colorFormat: "hex",
+  },
 };

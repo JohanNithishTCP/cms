@@ -7,7 +7,7 @@ import type { Template } from 'tinacms';
 import { tinaField } from 'tinacms/dist/react';
 import { PageBlocksHero, PageBlocksHeroImage } from '../../tina/__generated__/types';
 import { Icon } from '../icon';
-import { Section, sectionBlockSchemaField } from '../layout/section';
+import { Section, sectionBlockSchemaField, textColorBlockSchemaField } from '../layout/section';
 import { AnimatedGroup } from '../motion-primitives/animated-group';
 import { TextEffect } from '../motion-primitives/text-effect';
 import { Button } from '../ui/button';
@@ -58,7 +58,7 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
   }
 
   return (
-    <Section background={data.background!}>
+    <Section background={data.background!} textColor={(data as any).textColor}>
       <div className='text-center sm:mx-auto lg:mr-auto lg:mt-0'>
         {data.headline && (
           <div data-tina-field={tinaField(data, 'headline')}>
@@ -145,6 +145,7 @@ export const heroBlockSchema: Template = {
   },
   fields: [
     sectionBlockSchemaField as any,
+    textColorBlockSchemaField as any,
     {
       type: 'string',
       label: 'Headline',

@@ -1,6 +1,7 @@
 "use client";
+import React from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
-  PageBlocksFeatures,
   PageBlocksFeaturesItems,
 } from "../../tina/__generated__/types";
 import type { Template } from 'tinacms';
@@ -9,23 +10,81 @@ import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { Icon } from "../icon";
 import { iconSchema } from "../../tina/fields/icon";
 import { Card, CardContent, CardHeader } from "../ui/card";
-import { Section } from "../layout/section";
-import { sectionBlockSchemaField } from '../layout/section';
+import { Section, sectionBlockSchemaField, textColorBlockSchemaField } from '../layout/section';
 
-export const Features = ({ data }: { data: PageBlocksFeatures }) => {
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+
+export const Features = ({ data }: { data: any }) => {
+  const isSwiper = data.isSwiper;
+  const prevRef = React.useRef<HTMLButtonElement>(null);
+  const nextRef = React.useRef<HTMLButtonElement>(null);
+
   return (
-    <Section background={data.background!}>
+    <Section background={data.background!} textColor={data.textColor}>
       <div className="@container mx-auto max-w-5xl px-6">
-        <div className="text-center">
+        <div className="text-center mb-8">
           <h2 data-tina-field={tinaField(data, 'title')} className="text-balance text-4xl font-semibold lg:text-5xl">{data.title}</h2>
           <p data-tina-field={tinaField(data, 'description')} className="mt-4">{data.description}</p>
         </div>
-        <Card className="@min-4xl:max-w-full @min-4xl:grid-cols-3 @min-4xl:divide-x @min-4xl:divide-y-0 mx-auto mt-8 grid max-w-sm divide-y overflow-hidden shadow-zinc-950/5 *:text-center md:mt-16">
-          {data.items &&
-            data.items.map(function (block, i) {
-              return <Feature key={i} {...block!} />;
-            })}
-        </Card>
+
+        {isSwiper ? (
+          <div className="mt-8 md:mt-16 relative">
+            <button
+              ref={prevRef}
+              className="swiper-custom-prev absolute left-0 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-11 h-11 rounded-full bg-white border border-black/8 shadow-md hover:bg-gray-900 hover:text-white transition-all duration-200 group"
+              aria-label="Previous slide"
+            >
+              <ChevronLeft className="w-5 h-5 text-gray-800 group-hover:text-white transition-colors" />
+            </button>
+            <button
+              ref={nextRef}
+              className="swiper-custom-next absolute right-0 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-11 h-11 rounded-full bg-white border border-black/8 shadow-md hover:bg-gray-900 hover:text-white transition-all duration-200 group"
+              aria-label="Next slide"
+            >
+              <ChevronRight className="w-5 h-5 text-gray-800 group-hover:text-white transition-colors" />
+            </button>
+            <Swiper
+              modules={[Navigation, Pagination, Autoplay]}
+              spaceBetween={30}
+              slidesPerView={data.slidesPerViewMobile || 1}
+              breakpoints={{
+                640: { slidesPerView: data.slidesPerViewTablet || 2 },
+                1024: { slidesPerView: data.slidesPerView || 3 },
+              }}
+              navigation={{
+                prevEl: prevRef.current,
+                nextEl: nextRef.current,
+              }}
+              onBeforeInit={(swiper) => {
+                if (swiper.params.navigation && typeof swiper.params.navigation !== 'boolean') {
+                  swiper.params.navigation.prevEl = prevRef.current;
+                  swiper.params.navigation.nextEl = nextRef.current;
+                }
+              }}
+              pagination={false}
+              className="px-14"
+            >
+              {data.items?.map((item: any, i: number) => (
+                <SwiperSlide key={i} className="h-auto">
+                  <div className="border rounded-2xl overflow-hidden h-full">
+                    <Feature {...item!} />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+        ) : (
+          <Card className="@min-4xl:max-w-full @min-4xl:grid-cols-3 @min-4xl:divide-x @min-4xl:divide-y-0 mx-auto mt-8 grid max-w-sm divide-y overflow-hidden shadow-zinc-950/5 *:text-center md:mt-16">
+            {data.items &&
+              data.items.map(function (block: any, i: number) {
+                return <Feature key={i} {...block!} />;
+              })}
+          </Card>
+        )}
       </div>
     </Section>
   )
@@ -33,7 +92,7 @@ export const Features = ({ data }: { data: PageBlocksFeatures }) => {
 
 const CardDecorator = ({ children }: { children: React.ReactNode }) => (
   <div className="relative mx-auto size-36 duration-200 [--color-border:color-mix(in_oklab,var(--color-zinc-950)10%,transparent)] group-hover:[--color-border:color-mix(in_oklab,var(--color-zinc-950)20%,transparent)] dark:[--color-border:color-mix(in_oklab,var(--color-white)15%,transparent)] dark:group-hover:bg-white/5 dark:group-hover:[--color-border:color-mix(in_oklab,var(--color-white)20%,transparent)]">
-    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:24px_24px]" />
+    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-size-[24px_24px]" />
     <div aria-hidden className="bg-radial to-background absolute inset-0 from-transparent to-75%" />
     <div className="bg-background absolute inset-0 m-auto flex size-12 items-center justify-center border-l border-t">{children}</div>
   </div>
@@ -72,7 +131,20 @@ export const Feature: React.FC<PageBlocksFeaturesItems> = (data) => {
 
 const defaultFeature = {
   title: "Here's Another Feature",
-  text: "This is where you might talk about the feature, if this wasn't just filler text.",
+  text: {
+    type: "root",
+    children: [
+      {
+        type: "p",
+        children: [
+          {
+            type: "text",
+            text: "This is where you might talk about the feature, if this wasn't just filler text.",
+          },
+        ],
+      },
+    ],
+  },
   icon: {
     name: "Tina",
     color: "white",
@@ -93,6 +165,7 @@ export const featureBlockSchema: Template = {
   },
   fields: [
     sectionBlockSchemaField as any,
+    textColorBlockSchemaField as any,
     {
       type: "string",
       label: "Title",
@@ -102,6 +175,26 @@ export const featureBlockSchema: Template = {
       type: "string",
       label: "Description",
       name: "description",
+    },
+    {
+      type: "boolean",
+      label: "Use Swiper",
+      name: "isSwiper",
+    },
+    {
+      type: "number",
+      label: "Slides Per View (Desktop)",
+      name: "slidesPerView",
+    },
+    {
+      type: "number",
+      label: "Slides Per View (Tablet)",
+      name: "slidesPerViewTablet",
+    },
+    {
+      type: "number",
+      label: "Slides Per View (Mobile)",
+      name: "slidesPerViewMobile",
     },
     {
       type: "object",

@@ -1,9 +1,29 @@
 ---
 title: Tina Cloud Starter
 blocks:
-  - background: ""
+  - design: design1
+    name: My Company
+    color: default
+    icon:
+      name: Tina
+      color: orange
+      style: float
+    nav:
+      - href: /
+        label: Home
+      - href: /about
+        label: About
+      - href: /features
+        label: Features
+      - href: /blog
+        label: Blog
+    cta:
+      label: Get Started
+      href: /signup
+    _template: header
+  - background: ''
     text: Support for live editing and editorial workflow
-    url: "https://tina.io/editorial-workflow"
+    url: 'https://tina.io/editorial-workflow'
     _template: callout
   - background: bg-orange-50/80
     headline: Welcome to the TinaCloud Starter
@@ -19,9 +39,9 @@ blocks:
         type: link
         link: /posts
     image:
-      src: ""
+      src: ''
       alt: Getting started with TinaCMS
-      videoUrl: "https://www.youtube.com/embed/j8egYW7Jpgk"
+      videoUrl: 'https://www.youtube.com/embed/j8egYW7Jpgk'
     _template: hero
   - background: bg-zinc-50
     title: TinaCMS by the numbers
@@ -40,6 +60,10 @@ blocks:
     _template: stats
   - title: Built to cover your needs
     description: We have a lot of features to cover your needs
+    isSwiper: true
+    slidesPerView: 2
+    slidesPerViewTablet: 1
+    slidesPerViewMobile: 1
     items:
       - icon:
           name: BiBookOpen
@@ -52,7 +76,7 @@ blocks:
           and troubleshooting tips all in one place.
       - icon:
           name: BiCloud
-          color: ""
+          color: ''
           style: float
         title: Try TinaCloud
         text: >
@@ -61,7 +85,7 @@ blocks:
           guide](https://tina.io/docs/tina-cloud/) to set up your project.
       - icon:
           name: BiLogoDiscordAlt
-          color: ""
+          color: ''
           style: float
         title: Get support from Discord
         text: >
@@ -70,10 +94,14 @@ blocks:
           you’re troubleshooting or looking for best practices, our team and
           users are there to help.
     _template: features
-  - title: "Build by makers, loved by thousand developers"
+  - title: 'Build by makers, loved by thousand developers'
     description: >-
       Gemini is evolving to be more than just the models. It supports an entire
       to the APIs and platforms helping developers and businesses innovate.
+    isSwiper: true
+    slidesPerView: 3
+    slidesPerViewTablet: 2
+    slidesPerViewMobile: 1
     testimonials:
       - quote: >-
           Gosh! Most CMSs are like, the worst. TinaCMS? It’s pretty much the
@@ -144,10 +172,67 @@ blocks:
         icon:
           name: Tina
           color: white
-          style: ""
+          style: ''
         link: /
       - label: Book Demo
         type: link
-        link: "https://tina.io"
+        link: 'https://tina.io'
     _template: cta
+  - slides:
+      - background: bg-orange-50/80
+        body: |
+          asfdsfs
+        _template: content
+    _template: swiper
+  - design: design1
+    logoText: My Company
+    logoIcon:
+      name: Tina
+      color: orange
+      style: float
+    text: >-
+      Building the next generation of content-driven applications with TinaCMS
+      and Next.js.
+    linkGroups:
+      - title: Company
+        links:
+          - href: /
+            label: Home
+          - href: /about
+            label: About
+          - href: /blog
+            label: Blog
+      - title: Resources
+        links:
+          - href: /docs
+            label: Documentation
+          - href: /features
+            label: Features
+          - href: /support
+            label: Support
+    social:
+      - url: 'https://github.com'
+        icon:
+          name: FaGithub
+          color: blue
+          style: float
+      - url: 'https://twitter.com'
+        icon:
+          name: FaXTwitter
+          color: blue
+          style: float
+      - url: 'https://linkedin.com'
+        icon:
+          name: FaLinkedin
+          color: blue
+          style: float
+    bottomLinks:
+      - href: /privacy
+        label: Privacy Policy
+      - href: /terms
+        label: Terms of Service
+      - href: /cookies
+        label: Cookie Policy
+    _template: footer
 ---
+

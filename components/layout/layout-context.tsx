@@ -44,7 +44,7 @@ export const LayoutProvider: React.FC<LayoutProviderProps> = ({
   );
   const [pageData, setPageData] = useState<{}>(initialPageData);
 
-  const theme = globalSettings.theme;
+  const theme = globalSettings?.theme;
 
   return (
     <LayoutContext.Provider

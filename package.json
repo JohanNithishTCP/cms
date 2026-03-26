@@ -3,12 +3,13 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "tinacms dev -c \"next dev --turbopack\"",
-    "build": "tinacms build && next build",
-    "build-local": "tinacms build --local --skip-indexing --skip-cloud-checks && next build",
-    "start": "tinacms build && next start",
+    "dev": "tinacms dev -c \"node scripts/inject-admin-ui.mjs && next dev --turbopack\"",
+    "build": "tinacms build && node scripts/inject-admin-ui.mjs && next build",
+    "build-local": "tinacms build --local --skip-indexing --skip-cloud-checks && node scripts/inject-admin-ui.mjs && next build",
+    "start": "tinacms build && node scripts/inject-admin-ui.mjs && next start",
     "export": "npm run build && next export",
     "lint": "biome lint",
+    "start:local": "tinacms build --local --skip-indexing --skip-cloud-checks && node scripts/inject-admin-ui.mjs && next start",
     "dev:build": "next build"
   },
   "devDependencies": {
@@ -46,6 +47,7 @@
     "react-use-measure": "^2.1.7",
     "shiki": "^3.13.0",
     "styled-jsx": "^5.1.7",
+    "swiper": "^12.1.2",
     "tailwind-merge": "^2.6.0",
     "tailwindcss": "^4.1.15",
     "tinacms": "^2.9.0",
